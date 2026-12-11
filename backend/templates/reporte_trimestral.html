@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe Trimestral de Bienestar – {{ trimestre }} {{ anio }}</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      color: #1a1a1a;
+      background: #ffffff;
+      padding: 24px 32px;
+    }
+
+    /* ── Header ── */
+    .report-header {
+      border-bottom: 3px solid #2d6fa6;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .report-header .org-name {
+      font-size: 15pt;
+      font-weight: bold;
+      color: #2d6fa6;
+      letter-spacing: 0.03em;
+    }
+
+    .report-header .report-title {
+      font-size: 13pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin-top: 4px;
+    }
+
+    .report-header .report-meta {
+      margin-top: 6px;
+      font-size: 10pt;
+      color: #444;
+    }
+
+    .report-header .report-meta span {
+      margin-right: 24px;
+    }
+
+    /* ── Section headings ── */
+    h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #2d6fa6;
+      border-bottom: 1px solid #2d6fa6;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    h3 {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    /* ── Meta info grid ── */
+    .actividad-meta {
+      display: table;
+      width: 100%;
+      margin-bottom: 10px;
+      border: 1px solid #c8d8e8;
+      border-radius: 3px;
+      background: #f4f8fc;
+      padding: 8px 12px;
+      font-size: 10pt;
+    }
+
+    .actividad-meta .meta-row {
+      display: table-row;
+    }
+
+    .actividad-meta .meta-label {
+      display: table-cell;
+      font-weight: bold;
+      color: #2d6fa6;
+      padding: 2px 10px 2px 0;
+      white-space: nowrap;
+      width: 140px;
+    }
+
+    .actividad-meta .meta-value {
+      display: table-cell;
+      padding: 2px 0;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+
+    thead th {
+      background-color: #2d6fa6;
+      color: #ffffff;
+      font-weight: bold;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #1e5080;
+    }
+
+    thead th.num {
+      text-align: right;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #edf4fb;
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    tbody td {
+      padding: 6px 10px;
+      border: 1px solid #c8d8e8;
+      vertical-align: middle;
+    }
+
+    tbody td.num {
+      text-align: right;
+    }
+
+    /* Subtotal row */
+    .subtotal-row td {
+      background-color: #d0e4f5 !important;
+      font-weight: bold;
+      border-top: 2px solid #2d6fa6;
+    }
+
+    /* ── Actividad block ── */
+    .actividad-block {
+      margin-bottom: 28px;
+      page-break-inside: avoid;
+    }
+
+    .actividad-index {
+      display: inline-block;
+      background: #2d6fa6;
+      color: #fff;
+      border-radius: 3px;
+      padding: 2px 8px;
+      font-size: 9pt;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* ── Empty state ── */
+    .empty-notice {
+      background: #f4f8fc;
+      border: 1px solid #c8d8e8;
+      border-left: 4px solid #2d6fa6;
+      padding: 14px 18px;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    /* ── Consolidado summary cards ── */
+    .summary-cards {
+      display: table;
+      width: 100%;
+      margin-bottom: 16px;
+      border-spacing: 0;
+    }
+
+    .summary-cards .card {
+      display: table-cell;
+      width: 50%;
+      border: 1px solid #c8d8e8;
+      background: #f4f8fc;
+      border-radius: 3px;
+      padding: 12px 18px;
+      text-align: center;
+    }
+
+    .summary-cards .card:first-child {
+      border-right: none;
+    }
+
+    .summary-cards .card-value {
+      font-size: 22pt;
+      font-weight: bold;
+      color: #2d6fa6;
+    }
+
+    .summary-cards .card-label {
+      font-size: 9pt;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    /* ── Footer ── */
+    .report-footer {
+      margin-top: 36px;
+      border-top: 1px solid #c8d8e8;
+      padding-top: 10px;
+      font-size: 9pt;
+      color: #888;
+      text-align: center;
+    }
+
+    /* ── Page layout hints for WeasyPrint ── */
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <div class="report-header">
+    <div class="org-name">SENA &ndash; Bienestar al Aprendiz</div>
+    <div class="report-title">Informe Trimestral de Bienestar</div>
+    <div class="report-meta">
+      <span><strong>Período:</strong> {{ trimestre }} &ndash; {{ anio }}</span>
+      <span><strong>Fecha de generación:</strong> {{ fecha_generacion if fecha_generacion is defined else "N/D" }}</span>
+    </div>
+  </div>
+
+  <!-- ══════════════ ACTIVIDADES ══════════════ -->
+  <h2>Actividades Registradas</h2>
+
+  {% if actividades %}
+    {% for act in actividades %}
+    <div class="actividad-block">
+
+      <h3>
+        <span class="actividad-index">{{ loop.index }}</span>
+        {{ act.nombre }}
+      </h3>
+
+      <!-- Meta info -->
+      <div class="actividad-meta">
+        <div class="meta-row">
+          <div class="meta-label">Objetivo:</div>
+          <div class="meta-value">{{ act.objetivo }}</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Dimensión:</div>
+          <div class="meta-value">{{ act.dimension }}</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Coordinación:</div>
+          <div class="meta-value">{{ act.coordinacion }}</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Lugar:</div>
+          <div class="meta-value">{{ act.lugar }}</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Fecha de ejecución:</div>
+          <div class="meta-value">{{ act.fecha_ejecucion }}</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Tipo:</div>
+          <div class="meta-value">{{ act.tipo }}</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-label">Presupuesto:</div>
+          <div class="meta-value">${{ "{:,.0f}".format(act.presupuesto) }}</div>
+        </div>
+      </div>
+
+      <!-- Cobertura table -->
+      {% if act.cobertura %}
+      <table>
+        <thead>
+          <tr>
+            <th>Programa</th>
+            <th>Ficha</th>
+            <th class="num">Masculinos</th>
+            <th class="num">Femeninos</th>
+            <th class="num">No Binarios</th>
+            <th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cob in act.cobertura %}
+          <tr>
+            <td>{{ cob.programa }}</td>
+            <td>{{ cob.codigo_ficha }}</td>
+            <td class="num">{{ cob.masculinos }}</td>
+            <td class="num">{{ cob.femeninos }}</td>
+            <td class="num">{{ cob.no_binarios }}</td>
+            <td class="num">{{ cob.total }}</td>
+          </tr>
+          {% endfor %}
+          <!-- Subtotal row -->
+          <tr class="subtotal-row">
+            <td colspan="5">Subtotal – {{ act.nombre }}</td>
+            <td class="num">{{ act.total_beneficiarios }}</td>
+          </tr>
+        </tbody>
+      </table>
+      {% else %}
+      <p style="font-style: italic; color: #777; font-size: 10pt; margin-bottom: 8px;">
+        Sin registros de cobertura para esta actividad.
+      </p>
+      {% endif %}
+
+    </div>
+    {% endfor %}
+
+  {% else %}
+  <div class="empty-notice">
+    No se registraron actividades para el período {{ trimestre }} &ndash; {{ anio }}.
+  </div>
+  {% endif %}
+
+  <!-- ══════════════ CONSOLIDADO ══════════════ -->
+  <h2>Consolidado del Período</h2>
+
+  <div class="summary-cards">
+    <div class="card">
+      <div class="card-value">{{ consolidado.total_actividades }}</div>
+      <div class="card-label">Total de Actividades</div>
+    </div>
+    <div class="card">
+      <div class="card-value">{{ consolidado.total_beneficiarios }}</div>
+      <div class="card-label">Total de Beneficiarios</div>
+    </div>
+  </div>
+
+  {% if consolidado.por_dimension %}
+  <table>
+    <thead>
+      <tr>
+        <th>Dimensión</th>
+        <th class="num">Beneficiarios</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dim in consolidado.por_dimension %}
+      <tr>
+        <td>{{ dim.dimension }}</td>
+        <td class="num">{{ dim.total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="font-style: italic; color: #777; font-size: 10pt;">
+    Sin desglose por dimensión disponible.
+  </p>
+  {% endif %}
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <div class="report-footer">
+    Documento generado automáticamente por el Sistema de Bienestar al Aprendiz &ndash; SENA &bull;
+    {{ trimestre }} {{ anio }}
+  </div>
+
+</body>
+</html>

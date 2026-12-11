@@ -1,0 +1,488 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Crear estructura de carpetas `backend/`, `backend/models/`, `backend/routers/`, `backend/services/`, `backend/templates/`, `frontend/`, `frontend/css/`, `frontend/js/`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016237139
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016254039
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016309584
+      }
+    ],
+    "1.2 Crear `backend/requirements.txt` con dependencias: `fastapi`, `uvicorn[standard]`, `pydantic`, `weasyprint`, `openpyxl`, `pytest`, `httpx`, `pytest-mock`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016237520
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016256135
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016310079
+      }
+    ],
+    "1.3 Implementar `backend/database.py`: función `get_db()` que abre conexión SQLite a `bienestar.db`, ejecuta `PRAGMA foreign_keys = ON` y `PRAGMA journal_mode = WAL`, y expone `init_db()` que crea todas las tablas con el DDL completo (6 tablas + índices)": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016237595
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016322318
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016803495
+      }
+    ],
+    "1.4 Validar con pytest que `init_db()` crea las 6 tablas, que las columnas `anio_calculado` y `trimestre_calculado` existen en `actividades`, y que `total_beneficiarios` existe en `cobertura_actividad`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016237657
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016811951
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017314009
+      }
+    ],
+    "1.5 Implementar `backend/seed.py`: insertar al menos 3 dimensiones, 2 coordinaciones, 3 programas y 1 usuario por rol; script ejecutable con `python seed.py`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016246861
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016823449
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017314642
+      }
+    ],
+    "2.1 Implementar `backend/models/actividad.py`: clases `ActividadCreate` y `ActividadResponse` con todos los campos según el contrato de API; usar `date` para `fecha_ejecucion`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016246895
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017321664
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017445578
+      }
+    ],
+    "2.2 Implementar `backend/models/cobertura.py`: clases `CoberturaCreate` y `CoberturaResponse`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016246954
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017324025
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017445917
+      }
+    ],
+    "2.3 Implementar `backend/services/actividades.py` — `ActividadesService`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016246982
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017455549
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017968997
+      }
+    ],
+    "2.4 Implementar `backend/routers/actividades.py` y `backend/routers/cobertura.py`: montar los 5 endpoints de actividades y 2 de cobertura; inyectar `ActividadesService`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247011
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017975547
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018265065
+      }
+    ],
+    "2.5 Implementar `backend/routers/catalogos.py`: tres endpoints `GET /api/v1/catalogos/dimensiones`, `/coordinaciones`, `/programas`; retornar `[]` si tabla vacía": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247045
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017979916
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018265715
+      }
+    ],
+    "2.6 Escribir tests de integración (pytest + TestClient con SQLite in-memory) para:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247078
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018289867
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018720562
+      }
+    ],
+    "3.1 Implementar `backend/models/analytics.py`: modelos Pydantic `DashboardResponse`, `IndicadoresResponse`, `IndicadoresFiltros`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247138
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017984272
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018266351
+      }
+    ],
+    "3.2 Implementar `backend/services/analytics.py` — `AnalyticsService`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247166
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018280973
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018721007
+      }
+    ],
+    "3.3 Implementar `backend/routers/analytics.py`: endpoints `GET /api/v1/analytics/dashboard` y `GET /api/v1/analytics/indicadores`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247195
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018726775
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018845862
+      }
+    ],
+    "3.4 Escribir tests de integración para:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247229
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018869572
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797019520902
+      }
+    ],
+    "4.1 Crear `backend/templates/reporte_trimestral.html`: plantilla HTML con tabla de actividades, cobertura por ficha, totales por actividad y consolidado general; diseño limpio imprimible": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247262
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018734623
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018845405
+      }
+    ],
+    "4.2 Implementar `backend/services/reports.py` — `ReportGeneratorService`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247293
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018744777
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018844550
+      }
+    ],
+    "4.3 Implementar `backend/models/reporte.py`: modelo `ExportRequest` con validaciones `anio ∈ [2000,2099]` y `trimestre ∈ Literal[\"T1\",\"T2\",\"T3\",\"T4\"]` y `formato ∈ Literal[\"pdf\",\"excel\"]`": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247325
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018271071
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018721586
+      }
+    ],
+    "4.4 Implementar `backend/routers/reportes.py`: endpoint `POST /api/v1/reportes/exportar` usando `StreamingResponse` con Content-Type y Content-Disposition correctos": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247362
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018860845
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797019519531
+      }
+    ],
+    "4.5 Escribir tests de exportación:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247395
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797019534135
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797020010076
+      }
+    ],
+    "5.1 Implementar `backend/main.py`: crear app FastAPI, configurar `CORSMiddleware` para `localhost`, registrar los 5 routers (`catalogos`, `actividades`, `cobertura`, `analytics`, `reportes`), llamar `init_db()` en startup": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247428
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018856445
+      },
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797019520681
+      }
+    ],
+    "5.2 Implementar `frontend/js/api.js`: función `apiFetch(path, options)` con manejo de errores HTTP (lanza Error con mensaje del body)": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247462
+      }
+    ],
+    "5.3 Implementar `frontend/index.html` + `frontend/js/dashboard.js`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247494
+      }
+    ],
+    "5.4 Implementar `frontend/actividades.html` + `frontend/js/actividades.js`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247529
+      }
+    ],
+    "5.5 Implementar `frontend/cobertura.html` + `frontend/js/cobertura.js`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247560
+      }
+    ],
+    "5.6 Implementar `frontend/indicadores.html` + `frontend/js/indicadores.js`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247628
+      }
+    ],
+    "5.7 Implementar `frontend/reportes.html` + `frontend/js/reportes.js`:": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247662
+      }
+    ],
+    "5.8 Implementar `frontend/css/styles.css`: overrides Bootstrap 5 para tarjetas KPI, spinner, alertas de estado vacío/error": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247696
+      }
+    ],
+    "6.1 Implementar fixture de datos semilla compartida para todos los tests PA (dimensiones, coordinaciones, programas, actividades en T1, T2, T3, T4 de 2026, coberturas con distintas combinaciones de género)": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016247728
+      }
+    ],
+    "6.2 PA-01 — Test: registrar actividad con `fecha_ejecucion = \"2026-05-15\"` → validar `trimestre_calculado = \"T2\"`, `anio_calculado = 2026`, HTTP 201": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016248225
+      }
+    ],
+    "6.3 PA-02 — Test: cobertura válida (m=5, f=3, nb=0) → HTTP 201, `total_beneficiarios = 8`; cobertura inválida (m=0, f=0, nb=0) → HTTP 422": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016248256
+      }
+    ],
+    "6.4 PA-03 — Test: exportar PDF para T2-2026 con datos existentes → HTTP 200, Content-Type `application/pdf`, bytes contienen valor del total de beneficiarios": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016248290
+      }
+    ],
+    "6.5 PA-04 — Test: exportar Excel para T2-2026 → HTTP 200, Content-Type correcto, abrir con OpenPyXL y verificar que los totales de celda coincidan con los de la DB": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016248320
+      }
+    ],
+    "6.6 PA-05 — Test unitario de `AnalyticsService.get_dashboard` con DB vacía → estructura de respuesta válida, `total_actividades = 0`, listas vacías": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016248350
+      }
+    ],
+    "6.7 PA-06 — Test: `GET /api/v1/analytics/indicadores?anio=2026&trimestre=T2&dimension=1` → solo datos T2-2026-dimensión1; comparar contra consulta directa a DB": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797016248379
+      }
+    ],
+    "1. Configuración inicial del proyecto y persistencia": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797017314674
+      }
+    ],
+    "2. Modelos Pydantic y servicios CRUD de actividades y cobertura": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797018720605
+      }
+    ],
+    "3. Motor analítico — AnalyticsService y endpoints de indicadores/dashboard": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797019520937
+      }
+    ],
+    "4. Motor de exportación — PDF y Excel": [
+      {
+        "executionId": "3dd38526-9a7c-4b92-889a-49308efcd6ec",
+        "chatSessionId": "sess_fd66fe37-e378-4d15-914a-fe340511cb0d",
+        "timestamp": 1797020010121
+      }
+    ]
+  }
+}
