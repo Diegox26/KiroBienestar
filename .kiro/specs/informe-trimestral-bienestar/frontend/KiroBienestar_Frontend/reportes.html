@@ -14,6 +14,10 @@
 <div class="main-area">
 <header class="topbar"><button class="btn btn-sm btn-outline-secondary d-lg-none" id="menuToggle">☰</button><div class="crumb">Gestión institucional / <strong>Informes trimestrales</strong></div><div class="user-role" id="userRole"></div></header>
 <main class="page-content">
+  <div class="print-header" style="display:none">
+    <span class="print-brand">KiroBienestar | Informes trimestrales</span>
+    <span class="print-date" id="printDate"></span>
+  </div>
   <div class="page-heading"><div><div class="eyebrow">KiroBienestar / Generación de informes</div><h1>Informes trimestrales</h1></div><div id="pageActions"></div></div>
 
 <section class="panel">
@@ -40,4 +44,12 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="js/store.js"></script><script src="js/api.js"></script><script src="js/common.js"></script>
 <script src="js/metrics.js"></script><script src="js/reportes.js"></script>
+<script>
+  (function(){
+    var d=new Date();
+    var fmt=d.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'})+', '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+    var el=document.getElementById('printDate');
+    if(el) el.textContent=fmt;
+  })();
+</script>
 </body></html>
