@@ -1,6 +1,23 @@
-document.getElementById('loginForm').addEventListener('submit',e=>{
- e.preventDefault();const email=document.getElementById('email').value.trim();const role=document.getElementById('role').value;
- const expected={profesional:'profesional@kirobienestar.local',coordinador:'coordinador@kirobienestar.local',directivo:'directivo@kirobienestar.local'};
- if(email!==expected[role]&&!email.endsWith('@kirobienestar.local')){document.getElementById('loginError').textContent='Usa un correo de demostración válido para el rol seleccionado.';return}
- localStorage.setItem('kiro_user',JSON.stringify({email,role,name:email.split('@')[0]}));location.href=role==='profesional'?'inicio.html':role==='coordinador'?'dashboard.html':'indicadores.html';
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  try {
+    const res = await KiroAPI.login(email, password);
+    localStorage.setItem('kiro_token', res.token);
+    localStorage.setItem('kiro_user', JSON.stringify({
+      email: res.user.email,
+      role: res.user.rol,
+      name: res.user.nombre,
+      id: res.user.id
+    }));
+    const role = res.user.rol;
+    location.href = role === 'profesional' ? 'inicio.html'
+                  : role === 'coordinador' ? 'dashboard.html'
+                  : 'indicadores.html';
+  } catch (err) {
+    errEl.textContent = err.message || 'Error al iniciar sesión';
+  }
 });

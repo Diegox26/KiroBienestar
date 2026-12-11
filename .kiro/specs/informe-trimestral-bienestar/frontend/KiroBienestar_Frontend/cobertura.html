@@ -22,20 +22,20 @@
   <div><label class="form-label">Periodo</label><select class="form-select" id="coveragePeriod"><option value="">Todos los periodos</option></select></div>
   <div class="align-self-end"><button class="btn btn-brand" id="newCoverageBtn">+ Registrar cobertura</button></div>
  </div>
- <div class="table-responsive mt-4"><table class="table align-middle"><thead><tr><th>Actividad</th><th>Dimensión</th><th>Fecha</th><th>Participantes</th><th>Fichas</th><th>Acciones</th></tr></thead><tbody id="coverageTable"></tbody></table></div>
+ <div class="table-responsive mt-4"><table class="table align-middle"><thead><tr><th>Actividad</th><th>Dimensión</th><th>Fecha</th><th>Programa</th><th>Beneficiarios</th><th>Acciones</th></tr></thead><tbody id="coverageTable"></tbody></table></div>
  <div class="empty-state d-none" id="coverageEmpty">No se encontraron registros de cobertura.</div>
 </div>
 <div class="modal fade" id="coverageModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
  <form id="coverageForm"><div class="modal-header"><div><h5 class="modal-title">Registrar cobertura</h5><small class="text-secondary">Información de población impactada</small></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
- <div class="modal-body"><input type="hidden" id="coverageId">
+ <div class="modal-body"><input type="hidden" id="coverageId"><input type="hidden" id="coverageActId">
  <div class="row g-3">
   <div class="col-md-6"><label class="form-label">Actividad *</label><select class="form-select" id="coverageActivity" required></select></div>
-  <div class="col-md-6"><label class="form-label">Coordinación *</label><select class="form-select" id="coverageCoord" required></select></div>
   <div class="col-md-6"><label class="form-label">Programa de formación *</label><select class="form-select" id="coverageProgram" required></select></div>
-  <div class="col-md-6"><label class="form-label">Aprendices impactados *</label><input class="form-control" type="number" min="0" step="1" value="0" id="coverageLearners" required></div>
-  <div class="col-md-6"><label class="form-label">Fichas impactadas *</label><input class="form-control" id="coverageFichas" required placeholder="Ej. 3407186, 3407187"></div>
-  <div class="col-md-6"><label class="form-label">Total de fichas</label><input class="form-control bg-light" id="coverageTotal" readonly value="0"></div>
- </div><div class="form-text mt-3">La cobertura se registra por actividad y ficha. Ingresa los códigos de ficha separados por coma. El total de fichas se calcula automáticamente.</div>
+  <div class="col-md-4"><label class="form-label">Aprendices masculinos *</label><input class="form-control" type="number" min="0" step="1" value="0" id="coverageMasc" required></div>
+  <div class="col-md-4"><label class="form-label">Aprendices femeninas *</label><input class="form-control" type="number" min="0" step="1" value="0" id="coverageFem" required></div>
+  <div class="col-md-4"><label class="form-label">No binarios</label><input class="form-control" type="number" min="0" step="1" value="0" id="coverageNb"></div>
+  <div class="col-md-6"><label class="form-label">Total beneficiarios</label><input class="form-control bg-light" id="coverageTotal" readonly value="0"></div>
+ </div><div class="form-text mt-3">El total de beneficiarios se calcula automáticamente. Debe ser mayor que cero.</div>
  </div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-brand">Guardar cobertura</button></div></form>
 </div></div></div>
 
