@@ -1,0 +1,7 @@
+document.addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id),d=KiroStore.get(),yearNow=String(new Date().getFullYear()),years=[...new Set(d.activities.map(a=>a.date.slice(0,4)))];
+ $('indYear').innerHTML=[...new Set([...years,yearNow])].sort().map(y=>`<option ${y===yearNow?'selected':''}>${y}</option>`).join('');
+ KiroUI.fillSelect($('indDimension'),d.dimensions,'Todas las dimensiones');KiroUI.fillSelect($('indCoord'),d.coordinations,'Todas las coordinaciones');
+ function render(){const acts=KiroMetrics.filter({year:$('indYear').value,quarter:$('indQuarter').value,dimension:$('indDimension').value,coord:$('indCoord').value});$('indStats').innerHTML=KiroUI.stat('Actividades',acts.length,'Según filtros')+KiroUI.stat('Participantes',KiroMetrics.totalPeople(acts).toLocaleString('es-CO'),'Cobertura registrada')+KiroUI.stat('Fichas impactadas',KiroMetrics.totalPrograms(acts),'Registros de cobertura');const by=KiroMetrics.byDimension(acts),q=KiroMetrics.byQuarter(acts,$('indYear').value);KiroCharts.draw('indDimensionChart','bar',by.map(x=>x.label),by.map(x=>x.value));KiroCharts.draw('indQuarterChart','bar',q.map(x=>x.label),q.map(x=>x.value));$('indRanking').innerHTML=KiroMetrics.ranking(acts).map(x=>`<tr><td>${KiroUI.safe(x.name)}</td><td>${KiroUI.safe(x.dimension)}</td><td>${x.total}</td></tr>`).join('')||'<tr><td colspan="3" class="text-center text-secondary">No hay información disponible.</td></tr>'}
+ $('indApply').onclick=render;render();
+});

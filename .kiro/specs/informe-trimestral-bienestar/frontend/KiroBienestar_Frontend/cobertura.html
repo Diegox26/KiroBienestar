@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiroBienestar | Cobertura registrada</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/styles.css" rel="stylesheet">
+</head><body data-page="cobertura">
+<div id="appShell" class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="side-brand" href="inicio.html"><span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="none"><defs><linearGradient id="lgSide" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5de87a"/><stop offset="100%" stop-color="#38c9b0"/></linearGradient></defs><circle cx="50" cy="23" r="5.5" stroke="url(#lgSide)" stroke-width="2.2"/><path d="M46 29 C44 34 43 38 43 43 L57 43 C57 38 56 34 54 29 Q50 26 46 29Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M43 43 C38 45 34 48 33 51" stroke="url(#lgSide)" stroke-width="2.2" stroke-linecap="round"/><path d="M57 43 C62 45 66 48 67 51" stroke="url(#lgSide)" stroke-width="2.2" stroke-linecap="round"/><path d="M50 55 C47 46 47 35 50 28 C53 35 53 46 50 55Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 55 C43 49 37 41 39 32 C44 36 48 46 50 55Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 55 C57 49 63 41 61 32 C56 36 52 46 50 55Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 60 C38 57 27 49 27 38 C34 40 44 51 50 60Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 60 C62 57 73 49 73 38 C66 40 56 51 50 60Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 60 C32 64 17 59 15 48 C25 49 40 55 50 60Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 60 C68 64 83 59 85 48 C75 49 60 55 50 60Z" stroke="url(#lgSide)" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M50 60 L50 70" stroke="url(#lgSide)" stroke-width="2.2" stroke-linecap="round"/><path d="M28 73 Q40 69 50 71 Q60 69 72 73" stroke="url(#lgSide)" stroke-width="2.2" stroke-linecap="round"/><path d="M22 78 Q36 74 50 76 Q64 74 78 78" stroke="url(#lgSide)" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></span><span><strong>KiroBienestar</strong><small>Bienestar al Aprendiz</small></span></a>
+  <nav id="sideNav" class="side-nav"></nav>
+  <a class="logout-link" href="#" id="logoutBtn">Cerrar sesión</a>
+</aside>
+<div class="main-area">
+<header class="topbar"><button class="btn btn-sm btn-outline-secondary d-lg-none" id="menuToggle">☰</button><div class="crumb">Gestión institucional / <strong>Cobertura registrada</strong></div><div class="user-role" id="userRole"></div></header>
+<main class="page-content">
+  <div class="page-heading"><div><div class="eyebrow">KiroBienestar / Gestión de cobertura</div><h1>Cobertura registrada</h1></div><div id="pageActions"></div></div>
+
+<div class="panel">
+ <div class="filter-row">
+  <div class="field-grow"><label class="form-label">Buscar</label><input class="form-control" id="coverageSearch" placeholder="Nombre de actividad"></div>
+  <div><label class="form-label">Periodo</label><select class="form-select" id="coveragePeriod"><option value="">Todos los periodos</option></select></div>
+  <div class="align-self-end"><button class="btn btn-brand" id="newCoverageBtn">+ Registrar cobertura</button></div>
+ </div>
+ <div class="table-responsive mt-4"><table class="table align-middle"><thead><tr><th>Actividad</th><th>Dimensión</th><th>Fecha</th><th>Participantes</th><th>Fichas</th><th>Acciones</th></tr></thead><tbody id="coverageTable"></tbody></table></div>
+ <div class="empty-state d-none" id="coverageEmpty">No se encontraron registros de cobertura.</div>
+</div>
+<div class="modal fade" id="coverageModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+ <form id="coverageForm"><div class="modal-header"><div><h5 class="modal-title">Registrar cobertura</h5><small class="text-secondary">Información de población impactada</small></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><input type="hidden" id="coverageId">
+ <div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Actividad *</label><select class="form-select" id="coverageActivity" required></select></div>
+  <div class="col-md-6"><label class="form-label">Coordinación *</label><select class="form-select" id="coverageCoord" required></select></div>
+  <div class="col-md-6"><label class="form-label">Programa de formación *</label><select class="form-select" id="coverageProgram" required></select></div>
+  <div class="col-md-6"><label class="form-label">Aprendices impactados *</label><input class="form-control" type="number" min="0" step="1" value="0" id="coverageLearners" required></div>
+  <div class="col-md-6"><label class="form-label">Fichas impactadas *</label><input class="form-control" id="coverageFichas" required placeholder="Ej. 3407186, 3407187"></div>
+  <div class="col-md-6"><label class="form-label">Total de fichas</label><input class="form-control bg-light" id="coverageTotal" readonly value="0"></div>
+ </div><div class="form-text mt-3">La cobertura se registra por actividad y ficha. Ingresa los códigos de ficha separados por coma. El total de fichas se calcula automáticamente.</div>
+ </div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-brand">Guardar cobertura</button></div></form>
+</div></div></div>
+
+</main>
+</div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="alert"><div class="toast-header"><strong class="me-auto">KiroBienestar</strong><button class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body" id="toastMessage"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/store.js"></script><script src="js/api.js"></script><script src="js/common.js"></script>
+<script src="js/cobertura.js"></script>
+</body></html>
